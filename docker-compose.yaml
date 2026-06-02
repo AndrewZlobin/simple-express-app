@@ -1,0 +1,16 @@
+services:
+  express-app:
+    image: andrewzlobin/express-app:latest
+    ports:
+      - "8080:8080"
+    container_name: express-app
+
+  watchtower:
+    image: ghcr.io/nicholas-fedor/watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_POLL_INTERVAL=60
+    command: express-app
+    depends_on:
+      - express-app
